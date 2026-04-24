@@ -1,0 +1,702 @@
+
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;1,400&family=DM+Sans:wght@400;500;600&display=swap');
+  *{box-sizing:border-box;margin:0;padding:0}
+  :root{
+    --navy:#1A3A5C;--gold:#B8860B;--cream:#F8F5F0;--red:#C0392B;
+    --lo1:#1D4E89;--lo2:#155724;--lo3:#721C24;--lo4:#4A235A;--lo5:#7D6608;--lo6:#0C5460;
+  }
+  body{font-family:'DM Sans',sans-serif;background:var(--cream);color:#222;line-height:1.65}
+  .hero{background:var(--navy);color:#fff;padding:2.5rem 2rem 2rem;text-align:center;position:relative;overflow:hidden}
+  .hero::before{content:'';position:absolute;inset:0;background:repeating-linear-gradient(45deg,transparent,transparent 40px,rgba(255,255,255,0.03) 40px,rgba(255,255,255,0.03) 80px)}
+  .hero h1{font-family:'Lora',serif;font-size:1.8rem;font-weight:600;letter-spacing:-.02em;margin-bottom:.4rem}
+  .hero p{font-size:.875rem;opacity:.75;margin-bottom:1.5rem}
+  .lo-nav{display:flex;flex-wrap:wrap;gap:.5rem;justify-content:center}
+  .lo-btn{background:rgba(255,255,255,0.12);border:1px solid rgba(255,255,255,0.25);color:#fff;padding:.4rem .9rem;border-radius:20px;font-size:.75rem;font-family:'DM Sans',sans-serif;cursor:pointer;transition:all .2s}
+  .lo-btn:hover,.lo-btn.active{background:#fff;color:var(--navy);font-weight:500}
+  .container{max-width:860px;margin:0 auto;padding:1.5rem 1rem 3rem}
+  .lo-section{display:none;animation:fadeIn .3s ease}
+  .lo-section.visible{display:block}
+  @keyframes fadeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+  .lo-header{display:flex;align-items:center;gap:1rem;margin-bottom:1.5rem;padding:1.2rem 1.5rem;border-radius:10px;color:#fff}
+  .lo-badge{font-size:.65rem;font-weight:600;letter-spacing:.08em;background:rgba(255,255,255,0.2);padding:.25rem .6rem;border-radius:4px;white-space:nowrap}
+  .lo-title{font-family:'Lora',serif;font-size:1.2rem;font-weight:600}
+  .lo-subtitle{font-size:.8rem;opacity:.85;margin-top:.2rem}
+  .section-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(0,1fr));gap:1rem;margin-bottom:1rem}
+  .card{background:#fff;border-radius:10px;padding:1.25rem;border:1px solid rgba(0,0,0,0.07);position:relative}
+  .card-title{font-size:.7rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;margin-bottom:.85rem;display:flex;align-items:center;gap:.5rem}
+  .card-title::before{content:'';width:10px;height:10px;border-radius:50%;flex-shrink:0}
+  .point{display:flex;gap:.6rem;margin-bottom:.6rem;font-size:.825rem;line-height:1.5}
+  .point::before{content:'›';font-weight:600;flex-shrink:0;margin-top:.05rem}
+  .highlight{background:#FFF9E6;border-left:3px solid var(--gold);padding:.5rem .75rem;border-radius:0 6px 6px 0;font-size:.8rem;margin:1rem 0;font-style:italic}
+  .tag{display:inline-block;font-size:.7rem;font-weight:500;padding:.2rem .55rem;border-radius:4px;margin:.2rem .15rem}
+  .divider{border:none;border-top:1px solid rgba(0,0,0,0.08);margin:1.25rem 0}
+  .table-wrap{overflow-x:auto;margin:1rem 0}
+  table{width:100%;border-collapse:collapse;font-size:.8rem}
+  th{padding:.5rem .75rem;font-weight:600;font-size:.7rem;letter-spacing:.06em;text-align:left}
+  td{padding:.5rem .75rem;border-top:1px solid rgba(0,0,0,0.06);vertical-align:top}
+  tr:nth-child(even) td{background:rgba(0,0,0,0.02)}
+  .formula{font-family:monospace;background:#F3F0FF;border:1px solid #D4C9FF;border-radius:5px;padding:.3rem .6rem;font-size:.78rem;display:inline-block;margin:.2rem 0}
+  .callout{border-radius:8px;padding:.85rem 1rem;margin:1rem 0;font-size:.82rem}
+  .callout-warn{background:#FFF3CD;border-left:3px solid #FFA000}
+  .callout-info{background:#E8F4FD;border-left:3px solid #2196F3}
+  .callout-success{background:#E8F5E9;border-left:3px solid #4CAF50}
+  .callout-danger{background:#FDECEA;border-left:3px solid #E53935}
+  .pill-row{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:.6rem}
+  .mnemonic-box{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-top:.8rem}
+  .mnem-item{background:var(--navy);color:#fff;border-radius:5px;padding:.4rem;text-align:center}
+  .mnem-letter{font-size:1.1rem;font-weight:600;display:block;line-height:1}
+  .mnem-word{font-size:.58rem;opacity:.8;display:block;margin-top:.15rem;line-height:1.2}
+  .life-cycle{display:flex;gap:0;margin:1rem 0;flex-wrap:wrap}
+  .lc-stage{flex:1;min-width:80px;padding:.6rem .4rem;text-align:center;font-size:.7rem;font-weight:500;border-right:2px solid #fff;position:relative}
+  .lc-stage:last-child{border-right:none}
+  .lc-stage .risk{font-size:.6rem;opacity:.75;margin-top:.2rem}
+  .h2{font-family:'Lora',serif;font-size:1rem;font-weight:600;margin:1.25rem 0 .6rem;color:var(--navy)}
+  .key-ref{font-size:.72rem;color:#666;background:#F5F5F5;border-radius:4px;padding:.2rem .5rem;display:inline-block;margin:.2rem 0}
+</style>
+
+<div class="hero">
+  <h2 class="sr-only">Commercial Lending Study Notes — All 6 Learning Outcomes</h2>
+  <h1>Commercial Lending — Study Notes</h1>
+  <p>Advanced Diploma in Banking and Leadership in a Digital Age · Chartered Banker Institute</p>
+  <div class="lo-nav">
+    <button class="lo-btn active" onclick="show('lo1',this)">LO1 · Customer Types</button>
+    <button class="lo-btn" onclick="show('lo2',this)">LO2 · Relationship Mgmt</button>
+    <button class="lo-btn" onclick="show('lo3',this)">LO3 · Sources of Info</button>
+    <button class="lo-btn" onclick="show('lo4',this)">LO4 · Credit Assessment</button>
+    <button class="lo-btn" onclick="show('lo5',this)">LO5 · Funding Solutions</button>
+    <button class="lo-btn" onclick="show('lo6',this)">LO6 · Legal & Ethics</button>
+  </div>
+</div>
+
+<div class="container">
+
+<!-- ═══════════ LO1 ═══════════ -->
+<div id="lo1" class="lo-section visible">
+  <div class="lo-header" style="background:var(--lo1)">
+    <div>
+      <div class="lo-badge">LO1 · UNIT 1</div>
+      <div class="lo-title">Commercial Lending Environment & Customer Types</div>
+      <div class="lo-subtitle">Differentiate between a range of commercial lending customer types and their funding needs</div>
+    </div>
+  </div>
+
+  <div class="h2">How banks create value</div>
+  <div class="section-grid">
+    <div class="card">
+      <div class="card-title" style="color:var(--lo1)"><span style="background:var(--lo1)" class="card-title::before"></span>Core bank activities</div>
+      <div class="point"><span>Taking <strong>deposits</strong> — banking licence = cheapest cost of funds; net interest margin created</span></div>
+      <div class="point"><span><strong>Lending</strong> — exploiting timing differences between deposit withdrawals and loan maturities</span></div>
+      <div class="point"><span><strong>Payments</strong> — access to payment infrastructure; fintechs targeting this area</span></div>
+      <div class="point"><span><strong>Advisory services</strong> — growing part of portfolio to deepen relationships and income</span></div>
+      <div class="highlight">Net interest margin = interest received on loans minus interest paid on deposits. Key profitability measure for all banks.</div>
+    </div>
+    <div class="card">
+      <div class="card-title" style="color:var(--lo1)">Competitive advantage</div>
+      <div class="point"><span>Product/service differentiation</span></div>
+      <div class="point"><span>Brand awareness and trust</span></div>
+      <div class="point"><span>Service quality and customer focus</span></div>
+      <div class="point"><span>Risk management and pricing appetite</span></div>
+      <div class="divider"></div>
+      <div class="point"><span>Retention of <strong>primary trading account</strong> = lucrative (income + influence + low attrition)</span></div>
+      <div class="point"><span>Demand for banking = linked to economic certainty + growing appetite for self-service vs advisory</span></div>
+    </div>
+  </div>
+
+  <div class="h2">Legal entity types</div>
+  <div class="table-wrap">
+    <table>
+      <thead><tr style="background:var(--lo1);color:#fff"><th>Entity</th><th>Liability</th><th>Key legislation</th><th>Typical borrowing needs</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Sole trader</strong></td><td>Unlimited personal liability</td><td>Consumer Credit Act 2006</td><td>Working capital, asset purchase, trade finance. Turnover ≤ £2m</td></tr>
+        <tr><td><strong>Partnership</strong></td><td>Joint & several liability (each partner liable for all)</td><td>Partnership Act 1890</td><td>Similar to sole traders. Banks include J&S clauses in borrowing agreements</td></tr>
+        <tr><td><strong>Limited company</strong></td><td>Separate legal entity — liability limited to share capital</td><td>Companies Act 2006</td><td>Full range — term debt, property, working capital. Directors provide PGs</td></tr>
+        <tr><td><strong>Charity / NFP</strong></td><td>Varies by structure</td><td>Charities Commission</td><td>Capital projects, working capital. Revenue restrictions apply</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="callout callout-info">Companies House verification: Certificate of Incorporation, Memorandum & Articles of Association are key documents banks review when establishing legal status and liability.</div>
+
+  <div class="h2">Size categories (Cudby, 2019)</div>
+  <div class="section-grid" style="grid-template-columns:repeat(4,1fr)">
+    <div class="card" style="text-align:center;border-top:3px solid #1D4E89">
+      <div style="font-size:.65rem;font-weight:600;color:#1D4E89;margin-bottom:.4rem">MICRO</div>
+      <div style="font-size:.78rem">< 10 employees</div>
+      <div style="font-size:.72rem;color:#666;margin-top:.3rem">Balance sheet < €2m</div>
+    </div>
+    <div class="card" style="text-align:center;border-top:3px solid #1D4E89">
+      <div style="font-size:.65rem;font-weight:600;color:#1D4E89;margin-bottom:.4rem">SMALL</div>
+      <div style="font-size:.78rem">10–49 employees</div>
+      <div style="font-size:.72rem;color:#666;margin-top:.3rem">Turnover < £10m</div>
+    </div>
+    <div class="card" style="text-align:center;border-top:3px solid #1D4E89">
+      <div style="font-size:.65rem;font-weight:600;color:#1D4E89;margin-bottom:.4rem">MEDIUM</div>
+      <div style="font-size:.78rem">50–249 employees</div>
+      <div style="font-size:.72rem;color:#666;margin-top:.3rem">Turnover < £25m, assets < £12.5m</div>
+    </div>
+    <div class="card" style="text-align:center;border-top:3px solid #1D4E89">
+      <div style="font-size:.65rem;font-weight:600;color:#1D4E89;margin-bottom:.4rem">MID-SIZED</div>
+      <div style="font-size:.78rem">250+ employees</div>
+      <div style="font-size:.72rem;color:#666;margin-top:.3rem">Turnover £25m–£500m</div>
+    </div>
+  </div>
+
+  <div class="h2">Customer life cycle stages</div>
+  <div class="life-cycle">
+    <div class="lc-stage" style="background:#E8EAF6;color:#283593">Start-up<div class="risk">⚠ High risk</div></div>
+    <div class="lc-stage" style="background:#E3F2FD;color:#0D47A1">Rapid Growth<div class="risk">↗ Monitor</div></div>
+    <div class="lc-stage" style="background:#E8F5E9;color:#1B5E20">Maturity<div class="risk">✓ Attractive</div></div>
+    <div class="lc-stage" style="background:#FFF8E1;color:#E65100">Revival<div class="risk">↺ Opportunity</div></div>
+    <div class="lc-stage" style="background:#FFEBEE;color:#B71C1C">Decline<div class="risk">⚡ Recovery</div></div>
+  </div>
+  <div class="table-wrap">
+    <table>
+      <thead><tr style="background:#444;color:#fff"><th>Stage</th><th>Bank risk stance</th><th>Typical funding needs</th></tr></thead>
+      <tbody>
+        <tr><td>Start-up</td><td>Limited support; unproven track record</td><td>Seed capital, basic working capital, equipment finance, P2P / govt schemes</td></tr>
+        <tr><td>Rapid Growth</td><td>Monitor overtrading risk closely</td><td>Overdrafts, invoice discounting, revolving credit; capex for new capacity</td></tr>
+        <tr><td>Maturity</td><td>Most attractive; competitors target here</td><td>Term debt, property mortgages, acquisitions, FX, treasury products</td></tr>
+        <tr><td>Revival</td><td>High advisory value</td><td>Restructured facilities, new capex, M&A support</td></tr>
+        <tr><td>Decline</td><td>Recovery focus; protect position</td><td>Restructuring, covenant review, security enforcement</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="h2">New market entrants — challenger landscape</div>
+  <div class="section-grid">
+    <div class="card">
+      <div class="card-title" style="color:#E65100">Fintechs</div>
+      <div class="point"><span>Erode payment services income; target start-up & growth segments</span></div>
+      <div class="point"><span>Key advantage: speed, UX, transparent pricing</span></div>
+      <div class="point"><span>Likely outcome: partnerships with banks or acquisition</span></div>
+    </div>
+    <div class="card">
+      <div class="card-title" style="color:#E65100">P2P Lenders</div>
+      <div class="point"><span>Funding Circle, RateSetter — match investors to borrowers</span></div>
+      <div class="point"><span>Charge fees; no deposit funding = margin pressure</span></div>
+      <div class="point"><span>Growing threat as loan sizes increase</span></div>
+    </div>
+    <div class="card">
+      <div class="card-title" style="color:#E65100">Neo-banks</div>
+      <div class="point"><span>Starling, Monzo, Atom — digital-only, no branch costs</span></div>
+      <div class="point"><span>Limited brand awareness; need high savings rates to fund</span></div>
+      <div class="point"><span>Limited threat currently in commercial banking</span></div>
+    </div>
+  </div>
+  <div class="callout callout-warn"><strong>Barriers to entry remain very high</strong> in banking: PRA licence required, significant IT investment, skilled senior bankers needed. Customer inertia (price inelastic demand) further protects incumbents — but is eroding with digital native business owners.</div>
+  <div class="key-ref">Key reading: Cudby (2019) Ch.1, 5 · Goulding & Abley (2019) Ch.1, 5 · Pond (2017) Ch.1, 2, 6</div>
+</div>
+
+<!-- ═══════════ LO2 ═══════════ -->
+<div id="lo2" class="lo-section">
+  <div class="lo-header" style="background:var(--lo2)">
+    <div>
+      <div class="lo-badge">LO2 · UNIT 2</div>
+      <div class="lo-title">Relationship Management Strategy</div>
+      <div class="lo-subtitle">Develop a robust relationship management strategy for a variety of bank customer segments</div>
+    </div>
+  </div>
+
+  <div class="h2">Role of the commercial relationship manager</div>
+  <div class="section-grid">
+    <div class="card">
+      <div class="card-title" style="color:var(--lo2)">Value to the customer</div>
+      <div class="point"><span>Primary interpreter of bank appetite and products</span></div>
+      <div class="point"><span>Advocates internally for customer in credit process</span></div>
+      <div class="point"><span>Independent commercial challenge and advisory insight</span></div>
+      <div class="point"><span>Network connector — accountants, solicitors, investors</span></div>
+      <div class="highlight">"A good relationship manager will spend time regularly with the management team, develop a better understanding of those managers, their strengths and weaknesses." — Cudby (2019, p.249)</div>
+    </div>
+    <div class="card">
+      <div class="card-title" style="color:var(--lo2)">Value to the bank</div>
+      <div class="point"><span>Drives portfolio retention and profitable growth</span></div>
+      <div class="point"><span>Retains primary trading account = income + influence</span></div>
+      <div class="point"><span>Maximises cross-sell and product penetration</span></div>
+      <div class="point"><span>Early warning of financial stress in customer base</span></div>
+      <div class="point"><span>Supports credit quality through qualitative insight</span></div>
+    </div>
+  </div>
+
+  <div class="h2">Customer segmentation & cost to serve</div>
+  <div class="callout callout-info">Segmentation = strategy to create competitive advantage by identifying and focusing on attractive customer groups. Resource allocation must match customer profitability.</div>
+  <div class="table-wrap">
+    <table>
+      <thead><tr style="background:var(--lo2);color:#fff"><th>Segment tier</th><th>Service model</th><th>RM contact</th><th>Decision driver</th></tr></thead>
+      <tbody>
+        <tr><td>Complex / high-value</td><td>Dedicated RM, face-to-face</td><td>High frequency, physical visits</td><td>Relationship depth & advisory</td></tr>
+        <tr><td>Mid-tier SME</td><td>Shared RM, hybrid</td><td>Planned calls + visits</td><td>Balance of cost vs service</td></tr>
+        <tr><td>Small / micro</td><td>Central team, remote</td><td>Reactive + digital self-service</td><td>Cost efficiency</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="point"><span>High-value customers: primary bank relationship + strong product penetration + high growth potential + appetite to deepen</span></div>
+  <div class="point"><span>Technology (CRM) extends RM reach — frees time for higher-value advisory interactions</span></div>
+
+  <div class="h2">Acquisition & retention strategies</div>
+  <div class="section-grid">
+    <div class="card">
+      <div class="card-title" style="color:var(--lo2)">Customer acquisition</div>
+      <div class="point"><span>Target customers genuinely ready to switch (life cycle events: growth, revival, decline)</span></div>
+      <div class="point"><span>Avoid wasting resources on price-inelastic, content customers</span></div>
+      <div class="point"><span>Service failures by incumbent = best switching trigger</span></div>
+      <div class="point"><span>Sector expertise attracts new customers as sign of understanding</span></div>
+    </div>
+    <div class="card">
+      <div class="card-title" style="color:var(--lo2)">Customer retention</div>
+      <div class="point"><span>Progressive deepening of product penetration</span></div>
+      <div class="point"><span>Proactive contact at life cycle events</span></div>
+      <div class="point"><span>Anticipate needs before competitor visits</span></div>
+      <div class="point"><span>Multi-stakeholder engagement (not just CFO/MD)</span></div>
+      <div class="point"><span>Address service issues immediately — reputational damage drives exits</span></div>
+    </div>
+  </div>
+
+  <div class="h2">Building trust — 5 skills (Green & Howe, 2012)</div>
+  <div class="section-grid" style="grid-template-columns:repeat(5,1fr)">
+    <div class="card" style="text-align:center;border-top:3px solid var(--lo2)">
+      <div style="font-size:1.2rem;margin-bottom:.3rem">👂</div>
+      <div style="font-size:.7rem;font-weight:600;color:var(--lo2)">LISTEN</div>
+      <div style="font-size:.7rem;margin-top:.3rem">More than info-gathering. Creates influence.</div>
+    </div>
+    <div class="card" style="text-align:center;border-top:3px solid var(--lo2)">
+      <div style="font-size:1.2rem;margin-bottom:.3rem">🤝</div>
+      <div style="font-size:.7rem;font-weight:600;color:var(--lo2)">PARTNER</div>
+      <div style="font-size:.7rem;margin-top:.3rem">Collaborative, equal-status mindset</div>
+    </div>
+    <div class="card" style="text-align:center;border-top:3px solid var(--lo2)">
+      <div style="font-size:1.2rem;margin-bottom:.3rem">🎯</div>
+      <div style="font-size:.7rem;font-weight:600;color:var(--lo2)">IMPROVISE</div>
+      <div style="font-size:.7rem;margin-top:.3rem">Adapt to situation; think on feet</div>
+    </div>
+    <div class="card" style="text-align:center;border-top:3px solid var(--lo2)">
+      <div style="font-size:1.2rem;margin-bottom:.3rem">💡</div>
+      <div style="font-size:.7rem;font-weight:600;color:var(--lo2)">RISK</div>
+      <div style="font-size:.7rem;margin-top:.3rem">Vulnerability builds deeper trust</div>
+    </div>
+    <div class="card" style="text-align:center;border-top:3px solid var(--lo2)">
+      <div style="font-size:1.2rem;margin-bottom:.3rem">🪞</div>
+      <div style="font-size:.7rem;font-weight:600;color:var(--lo2)">KNOW SELF</div>
+      <div style="font-size:.7rem;margin-top:.3rem">Self-awareness improves all other skills</div>
+    </div>
+  </div>
+
+  <div class="h2">Measuring RM success</div>
+  <div class="pill-row">
+    <span class="tag" style="background:#E8F5E9;color:#1B5E20">Customer satisfaction scores</span>
+    <span class="tag" style="background:#E8F5E9;color:#1B5E20">Net Promoter Score (NPS)</span>
+    <span class="tag" style="background:#E8F5E9;color:#1B5E20">Product penetration ratio</span>
+    <span class="tag" style="background:#E8F5E9;color:#1B5E20">Portfolio risk quality</span>
+    <span class="tag" style="background:#E8F5E9;color:#1B5E20">Advocacy & referral rate</span>
+    <span class="tag" style="background:#E8F5E9;color:#1B5E20">Revenue per customer</span>
+    <span class="tag" style="background:#E8F5E9;color:#1B5E20">Customer lifetime value</span>
+  </div>
+  <div class="callout callout-success"><strong>Customer advocacy</strong> = satisfied customers who actively refer others. Trust-based networking generates: reliable responsiveness, genuine referrals, better communication, sense of reciprocal fairness. The ultimate RM goal.</div>
+  <div class="key-ref">Key reading: Cudby (2019) Ch.8 · Goulding & Abley (2019) Ch.2 · Green & Howe (2012)</div>
+</div>
+
+<!-- ═══════════ LO3 ═══════════ -->
+<div id="lo3" class="lo-section">
+  <div class="lo-header" style="background:var(--lo3)">
+    <div>
+      <div class="lo-badge">LO3 · UNIT 3</div>
+      <div class="lo-title">Sources of Information</div>
+      <div class="lo-subtitle">Identify financial and non-financial information used to assess a business and key lending risks</div>
+    </div>
+  </div>
+
+  <div class="h2">Financial information types</div>
+  <div class="section-grid">
+    <div class="card">
+      <div class="card-title" style="color:var(--lo3)">SOCI — Statement of Comprehensive Income</div>
+      <div class="point"><span>Previously: Profit & Loss Account (FRS 102 change)</span></div>
+      <div class="point"><span>Shows: turnover, cost of sales, gross profit, operating expenses, PBIT, interest, tax, net profit</span></div>
+      <div class="point"><span>Highlights pre- and post-tax profitability</span></div>
+      <div class="point"><span>Key margins: gross profit %, PBIT %</span></div>
+    </div>
+    <div class="card">
+      <div class="card-title" style="color:var(--lo3)">SOFP — Statement of Financial Position</div>
+      <div class="point"><span>Previously: Balance Sheet (FRS 102 change)</span></div>
+      <div class="point"><span>Fixed assets (tangible + intangible)</span></div>
+      <div class="point"><span>Current assets (debtors, stock, cash) vs current liabilities</span></div>
+      <div class="point"><span>Long-term liabilities (term loans, HP &gt;1yr)</span></div>
+      <div class="point"><span>Net assets = shareholders' funds (share capital + reserves)</span></div>
+    </div>
+  </div>
+  <div class="callout callout-info"><strong>Management accounts vs annual accounts:</strong> Management accounts are produced monthly/quarterly for internal use — more timely but unaudited. Annual accounts are statutory, audited, filed at Companies House but 9–18 months old by the time reviewed. Always request management accounts for lending decisions.</div>
+
+  <div class="h2">Non-financial information — what to assess</div>
+  <div class="section-grid">
+    <div class="card">
+      <div class="card-title" style="color:var(--lo3)">Management capability</div>
+      <div class="point"><span>Leadership style, planning, decision-making</span></div>
+      <div class="point"><span>Stakeholder engagement ability</span></div>
+      <div class="point"><span>Experience of business cycles</span></div>
+      <div class="point"><span>Technical skills vs commercial awareness</span></div>
+      <div class="point"><span>Succession planning / key man risk</span></div>
+      <div class="point"><span>Finance, HR functions — covered internally or outsourced?</span></div>
+    </div>
+    <div class="card">
+      <div class="card-title" style="color:var(--lo3)">Business & market factors</div>
+      <div class="point"><span>Customer insight and segmentation strategy</span></div>
+      <div class="point"><span>Product/service mix — profitability and innovation</span></div>
+      <div class="point"><span>Market dynamics and competitor landscape</span></div>
+      <div class="point"><span>Barriers to entry in their sector</span></div>
+      <div class="point"><span>Technology investment requirements</span></div>
+      <div class="point"><span>Regulatory compliance approach</span></div>
+    </div>
+  </div>
+
+  <div class="h2">External information sources</div>
+  <div class="section-grid" style="grid-template-columns:repeat(3,1fr)">
+    <div class="card" style="border-left:3px solid var(--lo3)">
+      <div style="font-size:.7rem;font-weight:600;color:var(--lo3);margin-bottom:.5rem">COMPANIES HOUSE</div>
+      <div class="point"><span>Director details & filing history</span></div>
+      <div class="point"><span>Registered charges</span></div>
+      <div class="point"><span>Accounts (statutory)</span></div>
+      <div class="point"><span>Certificate of Incorporation</span></div>
+    </div>
+    <div class="card" style="border-left:3px solid var(--lo3)">
+      <div style="font-size:.7rem;font-weight:600;color:var(--lo3);margin-bottom:.5rem">CREDIT BUREAUX</div>
+      <div class="point"><span>D&B / Experian / Hoovers</span></div>
+      <div class="point"><span>Credit score & payment history</span></div>
+      <div class="point"><span>CCJ history</span></div>
+      <div class="point"><span>Note: generates credit search — seek permission</span></div>
+    </div>
+    <div class="card" style="border-left:3px solid var(--lo3)">
+      <div style="font-size:.7rem;font-weight:600;color:var(--lo3);margin-bottom:.5rem">DIGITAL / SOCIAL</div>
+      <div class="point"><span>LinkedIn — management profiles, thought leadership</span></div>
+      <div class="point"><span>Company website, press releases</span></div>
+      <div class="point"><span>Sector trade press</span></div>
+      <div class="point"><span>Internal bank benchmarking data</span></div>
+    </div>
+  </div>
+  <div class="callout callout-warn"><strong>Business plan</strong> is useful but one-dimensional — may lack whole-market perspective. Use alongside external benchmarking. Customer visits remain essential for deeper qualitative insight regardless of segment.</div>
+  <div class="key-ref">Key reading: Cudby (2019) Ch.2, 8 · Goulding & Abley (2019) Ch.5</div>
+</div>
+
+<!-- ═══════════ LO4 ═══════════ -->
+<div id="lo4" class="lo-section">
+  <div class="lo-header" style="background:var(--lo4)">
+    <div>
+      <div class="lo-badge">LO4 · UNIT 4</div>
+      <div class="lo-title">Credit Assessment & Creditworthiness</div>
+      <div class="lo-subtitle">Appraise strategy, performance and creditworthiness using credit assessment methodology</div>
+    </div>
+  </div>
+
+  <div class="h2">CAMPARI + ICE mnemonic</div>
+  <div class="mnemonic-box">
+    <div class="mnem-item"><span class="mnem-letter">C</span><span class="mnem-word">Character</span></div>
+    <div class="mnem-item"><span class="mnem-letter">A</span><span class="mnem-word">Ability</span></div>
+    <div class="mnem-item"><span class="mnem-letter">M</span><span class="mnem-word">Margin</span></div>
+    <div class="mnem-item"><span class="mnem-letter">P</span><span class="mnem-word">Purpose</span></div>
+    <div class="mnem-item"><span class="mnem-letter">A</span><span class="mnem-word">Amount</span></div>
+    <div class="mnem-item"><span class="mnem-letter">R</span><span class="mnem-word">Repayment</span></div>
+    <div class="mnem-item"><span class="mnem-letter">I</span><span class="mnem-word">Insurance</span></div>
+  </div>
+  <div class="mnemonic-box" style="grid-template-columns:repeat(3,1fr);margin-top:4px">
+    <div class="mnem-item" style="background:#7D6608"><span class="mnem-letter">I</span><span class="mnem-word">Interest (income)</span></div>
+    <div class="mnem-item" style="background:#7D6608"><span class="mnem-letter">C</span><span class="mnem-word">Charges (fees)</span></div>
+    <div class="mnem-item" style="background:#7D6608"><span class="mnem-letter">E</span><span class="mnem-word">Extras (cross-sell)</span></div>
+  </div>
+  <div class="callout callout-info">ICE assesses the total relationship value to the bank — not just the credit risk. Always evaluate alongside CAMPARI to ensure appropriate risk vs reward is achieved.</div>
+
+  <div class="h2">Key financial ratios</div>
+  <div class="table-wrap">
+    <table>
+      <thead><tr style="background:var(--lo4);color:#fff"><th>Ratio</th><th>Formula</th><th>What it measures</th><th>Watch for</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Gross profit %</strong></td><td><span class="formula">GP / Turnover × 100</span></td><td>Margin after direct costs</td><td>Declining trend = cost pressure or pricing weakness</td></tr>
+        <tr><td><strong>PBIT %</strong></td><td><span class="formula">PBIT / Turnover × 100</span></td><td>Operating profitability</td><td>Compare year on year; benchmark vs sector</td></tr>
+        <tr><td><strong>Debtor days</strong></td><td><span class="formula">Trade debtors / Turnover × 365</span></td><td>Speed of customer payment</td><td>Rising = cash flow pressure; >60 days requires explanation</td></tr>
+        <tr><td><strong>Creditor days</strong></td><td><span class="formula">Trade creditors / COS × 365</span></td><td>Speed of supplier payment</td><td>Rising = stretching suppliers; good sign if managed</td></tr>
+        <tr><td><strong>Current ratio</strong></td><td><span class="formula">Current assets / Current liabilities</span></td><td>Short-term liquidity</td><td>&lt;1 = potential liquidity risk</td></tr>
+        <tr><td><strong>Quick ratio</strong></td><td><span class="formula">(Current assets − stock) / CL</span></td><td>Immediate liquidity (excl. stock)</td><td>More conservative than current ratio</td></tr>
+        <tr><td><strong>Gearing</strong></td><td><span class="formula">Total debt / Shareholders' funds × 100</span></td><td>Financial leverage</td><td>>70% = high leverage; interest rate sensitivity rises</td></tr>
+        <tr><td><strong>Interest cover</strong></td><td><span class="formula">PBIT / Interest charges</span></td><td>Ability to service debt cost</td><td>&lt;2x = concern; lenders typically require ≥2x</td></tr>
+        <tr><td><strong>Net profit %</strong></td><td><span class="formula">Net profit / Turnover × 100</span></td><td>Bottom-line profitability</td><td>After tax and interest; shows retained earnings capacity</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="h2">EBITDA and CFADS</div>
+  <div class="section-grid">
+    <div class="card">
+      <div class="card-title" style="color:var(--lo4)">EBITDA</div>
+      <div class="point"><span>Earnings Before Interest, Tax, Depreciation & Amortisation</span></div>
+      <div class="point"><span>Shows cash generation from trading operations before financing costs</span></div>
+      <div class="point"><span>Starting point for debt serviceability assessment</span></div>
+      <div class="formula" style="display:block;margin:.5rem 0">EBITDA = PBIT + Depreciation + Amortisation</div>
+    </div>
+    <div class="card">
+      <div class="card-title" style="color:var(--lo4)">CFADS — Cash Flow Available for Debt Service</div>
+      <div class="point"><span>More rigorous than EBITDA — reflects true cash available to repay debt</span></div>
+      <div class="formula" style="display:block;margin:.5rem 0;font-size:.72rem">CFADS = EBITDA − Tax paid − Net capex − Working capital movement − Dividends</div>
+      <div class="callout-danger callout" style="margin-top:.5rem;font-size:.78rem"><strong>Negative CFADS</strong> = the business is consuming more cash than it generates — requires immediate investigation before any new facilities are approved.</div>
+    </div>
+  </div>
+
+  <div class="h2">Strategic assessment tools</div>
+  <div class="section-grid">
+    <div class="card">
+      <div class="card-title" style="color:var(--lo4)">SWOT analysis</div>
+      <div class="point"><span><strong>Strengths</strong> — internal advantages (people, IP, market position)</span></div>
+      <div class="point"><span><strong>Weaknesses</strong> — internal gaps (management depth, systems, finance)</span></div>
+      <div class="point"><span><strong>Opportunities</strong> — external growth potential (new sectors, contracts)</span></div>
+      <div class="point"><span><strong>Threats</strong> — external risks (competition, regulation, commodity prices)</span></div>
+    </div>
+    <div class="card">
+      <div class="card-title" style="color:var(--lo4)">Porter's Five Forces</div>
+      <div class="point"><span>Threat of new entrants</span></div>
+      <div class="point"><span>Bargaining power of buyers</span></div>
+      <div class="point"><span>Bargaining power of suppliers</span></div>
+      <div class="point"><span>Threat of substitutes</span></div>
+      <div class="point"><span>Competitive rivalry within industry</span></div>
+    </div>
+  </div>
+
+  <div class="h2">Early warning signs of financial difficulty</div>
+  <div class="pill-row">
+    <span class="tag" style="background:#FDECEA;color:#B71C1C">Rising debtor days</span>
+    <span class="tag" style="background:#FDECEA;color:#B71C1C">Declining cash balance</span>
+    <span class="tag" style="background:#FDECEA;color:#B71C1C">Covenant breaches</span>
+    <span class="tag" style="background:#FDECEA;color:#B71C1C">Late management accounts</span>
+    <span class="tag" style="background:#FDECEA;color:#B71C1C">Overdraft excesses</span>
+    <span class="tag" style="background:#FDECEA;color:#B71C1C">Falling turnover</span>
+    <span class="tag" style="background:#FDECEA;color:#B71C1C">Management changes</span>
+    <span class="tag" style="background:#FDECEA;color:#B71C1C">Key customer loss</span>
+    <span class="tag" style="background:#FDECEA;color:#B71C1C">Hard core borrowing</span>
+    <span class="tag" style="background:#FDECEA;color:#B71C1C">HMRC arrears</span>
+  </div>
+  <div class="key-ref">Key reading: Cudby (2019) Ch.2, 7 · Pond (2017) Ch.10, 12</div>
+</div>
+
+<!-- ═══════════ LO5 ═══════════ -->
+<div id="lo5" class="lo-section">
+  <div class="lo-header" style="background:var(--lo5)">
+    <div>
+      <div class="lo-badge">LO5 · UNIT 5</div>
+      <div class="lo-title">Funding Solutions, Security & Covenants</div>
+      <div class="lo-subtitle">Develop suitable funding solutions including conditions, security and covenants</div>
+    </div>
+  </div>
+
+  <div class="h2">Lending product range</div>
+  <div class="table-wrap">
+    <table>
+      <thead><tr style="background:var(--lo5);color:#fff"><th>Product</th><th>Best suited for</th><th>Key features</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Overdraft / RCF</strong></td><td>Short-term working capital gaps</td><td>Flexible, repayable on demand; interest on drawn balance</td></tr>
+        <tr><td><strong>Term loan</strong></td><td>Capital expenditure, premises</td><td>Fixed or variable rate; scheduled repayment; longer term</td></tr>
+        <tr><td><strong>Hire purchase</strong></td><td>Plant, machinery, vehicles</td><td>Funder retains title until paid; preserves bank security</td></tr>
+        <tr><td><strong>Finance lease</strong></td><td>Equipment without ownership</td><td>Off-balance sheet option; asset returned at end</td></tr>
+        <tr><td><strong>Invoice discounting</strong></td><td>Working capital against debtors</td><td>Up to 85% advance on approved invoices; confidential option</td></tr>
+        <tr><td><strong>Commercial mortgage</strong></td><td>Property purchase</td><td>Secured on freehold; longer terms (15–25yr)</td></tr>
+        <tr><td><strong>Letters of credit</strong></td><td>International trade</td><td>Documentary credit; reduces payment risk in export/import</td></tr>
+        <tr><td><strong>Forward FX</strong></td><td>Currency risk management</td><td>Locks in exchange rate for future transaction</td></tr>
+        <tr><td><strong>Credit card</strong></td><td>Day-to-day expenses</td><td>Convenience; separate from core borrowing facilities</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="h2">Security — MAST test (Pond, 2017)</div>
+  <div class="section-grid" style="grid-template-columns:repeat(4,1fr)">
+    <div class="card" style="text-align:center;border-top:3px solid var(--lo5)">
+      <div style="font-size:1rem;font-weight:700;color:var(--lo5)">M</div>
+      <div style="font-size:.72rem;font-weight:600">Marketability</div>
+      <div style="font-size:.68rem;color:#555;margin-top:.3rem">How readily can it be sold?</div>
+    </div>
+    <div class="card" style="text-align:center;border-top:3px solid var(--lo5)">
+      <div style="font-size:1rem;font-weight:700;color:var(--lo5)">A</div>
+      <div style="font-size:.72rem;font-weight:600">Ascertainability</div>
+      <div style="font-size:.68rem;color:#555;margin-top:.3rem">How easily can it be valued?</div>
+    </div>
+    <div class="card" style="text-align:center;border-top:3px solid var(--lo5)">
+      <div style="font-size:1rem;font-weight:700;color:var(--lo5)">S</div>
+      <div style="font-size:.72rem;font-weight:600">Simplicity of title</div>
+      <div style="font-size:.68rem;color:#555;margin-top:.3rem">How easily proved?</div>
+    </div>
+    <div class="card" style="text-align:center;border-top:3px solid var(--lo5)">
+      <div style="font-size:1rem;font-weight:700;color:var(--lo5)">T</div>
+      <div style="font-size:.72rem;font-weight:600">Transferability</div>
+      <div style="font-size:.68rem;color:#555;margin-top:.3rem">How easily can bank gain ownership?</div>
+    </div>
+  </div>
+
+  <div class="h2">Types of charge</div>
+  <div class="table-wrap">
+    <table>
+      <thead><tr style="background:#555;color:#fff"><th>Charge type</th><th>Description</th><th>Typical assets</th><th>Strength</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Fixed charge (legal mortgage)</strong></td><td>Bank holds title to specific asset</td><td>Freehold property, land</td><td>Strongest — highest priority in insolvency</td></tr>
+        <tr><td><strong>Floating charge (debenture)</strong></td><td>Charge over changing pool of assets; crystallises on default</td><td>Trade debtors, stock, plant</td><td>Good coverage; lower priority than fixed</td></tr>
+        <tr><td><strong>Equitable charge</strong></td><td>Interest in asset without formal transfer</td><td>Shares, life policies</td><td>Weaker; requires court process to enforce</td></tr>
+        <tr><td><strong>Lien</strong></td><td>Right to retain possession until debt paid</td><td>Documents, goods held</td><td>Limited; possession-dependent</td></tr>
+        <tr><td><strong>Pledge</strong></td><td>Physical delivery of asset as security</td><td>Goods, negotiable instruments</td><td>Rare in modern banking</td></tr>
+        <tr><td><strong>Personal guarantee (PG)</strong></td><td>Director personally liable for company debt</td><td>Personal assets</td><td>Important top-up; depends on personal wealth</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="callout callout-warn"><strong>Security never transforms a bad lending decision into a good one.</strong> It is the last resort — primary repayment from cash flow must be the first consideration. (Cudby, 2019)</div>
+
+  <div class="h2">Covenants — monitoring tools</div>
+  <div class="section-grid">
+    <div class="card">
+      <div class="card-title" style="color:var(--lo5)">Financial covenants</div>
+      <div class="point"><span>Minimum debt interest cover (e.g. ≥2.0x)</span></div>
+      <div class="point"><span>Maximum gearing (e.g. ≤75%)</span></div>
+      <div class="point"><span>Minimum cash balance</span></div>
+      <div class="point"><span>Maximum debtor days</span></div>
+      <div class="point"><span>Loan to value ratio</span></div>
+    </div>
+    <div class="card">
+      <div class="card-title" style="color:var(--lo5)">Reporting covenants</div>
+      <div class="point"><span>Monthly management accounts (within 30 days)</span></div>
+      <div class="point"><span>Annual audited accounts</span></div>
+      <div class="point"><span>Annual financial projections / cash flow forecast</span></div>
+      <div class="point"><span>Notification of material management changes</span></div>
+      <div class="point"><span>Notification of material changes to order book</span></div>
+    </div>
+  </div>
+
+  <div class="h2">Product differentiation elements</div>
+  <div class="pill-row">
+    <span class="tag" style="background:#FFF8E1;color:#7D6608">Price / margin</span>
+    <span class="tag" style="background:#FFF8E1;color:#7D6608">Up-front fees</span>
+    <span class="tag" style="background:#FFF8E1;color:#7D6608">Interest rate structure</span>
+    <span class="tag" style="background:#FFF8E1;color:#7D6608">Covenant flexibility</span>
+    <span class="tag" style="background:#FFF8E1;color:#7D6608">Facility term</span>
+    <span class="tag" style="background:#FFF8E1;color:#7D6608">Drawdown flexibility</span>
+    <span class="tag" style="background:#FFF8E1;color:#7D6608">Speed of decision</span>
+    <span class="tag" style="background:#FFF8E1;color:#7D6608">Sector expertise</span>
+    <span class="tag" style="background:#FFF8E1;color:#7D6608">Integrated product suite</span>
+  </div>
+
+  <div class="h2">Key legal principles — banker-customer relationship (Cudby, pp.12–20)</div>
+  <div class="section-grid">
+    <div class="card">
+      <div class="card-title" style="color:var(--lo5)">Bank's duties</div>
+      <div class="point"><span>Duty of <strong>reasonable care</strong> in advice and operations</span></div>
+      <div class="point"><span>Duty of <strong>secrecy / confidentiality</strong> — customer info not disclosed without consent</span></div>
+      <div class="point"><span>Duty to <strong>execute instructions</strong> promptly and accurately</span></div>
+    </div>
+    <div class="card">
+      <div class="card-title" style="color:var(--lo5)">Customer's duties</div>
+      <div class="point"><span>Duty to <strong>notify</strong> bank of known forgeries or errors</span></div>
+      <div class="point"><span>Duty <strong>not to facilitate fraud</strong></span></div>
+      <div class="point"><span>Responsibility for <strong>mandate accuracy</strong> — signing instructions</span></div>
+    </div>
+  </div>
+  <div class="key-ref">Key reading: Cudby (2019) Ch.1, 6, 7 · Pond (2017) Ch.7, 11 · Goulding & Abley (2019) Ch.2</div>
+</div>
+
+<!-- ═══════════ LO6 ═══════════ -->
+<div id="lo6" class="lo-section">
+  <div class="lo-header" style="background:var(--lo6)">
+    <div>
+      <div class="lo-badge">LO6 · UNIT 6</div>
+      <div class="lo-title">Legal, Regulatory and Ethical Factors</div>
+      <div class="lo-subtitle">Consider the range of legal, regulatory and ethical factors influencing funding options</div>
+    </div>
+  </div>
+
+  <div class="h2">UK regulatory architecture</div>
+  <div class="table-wrap">
+    <table>
+      <thead><tr style="background:var(--lo6);color:#fff"><th>Body</th><th>Mandate</th><th>Key powers</th></tr></thead>
+      <tbody>
+        <tr><td><strong>FPC</strong> — Financial Policy Committee</td><td>Financial stability (macro-prudential)</td><td>Sets countercyclical capital buffer; issues systemic risk warnings</td></tr>
+        <tr><td><strong>PRA</strong> — Prudential Regulation Authority</td><td>Safety and soundness of individual firms</td><td>Capital requirements, liquidity rules, stress testing</td></tr>
+        <tr><td><strong>FCA</strong> — Financial Conduct Authority</td><td>Market conduct and consumer protection</td><td>TCF/Consumer Duty; anti-money laundering; product approval</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="callout callout-info"><strong>Financial Services Act 2012</strong> — abolished FSA, created tripartite structure above. <strong>Financial Services (Banking Reform) Act 2013</strong> — introduced ring-fencing separating retail deposits from investment banking.</div>
+
+  <div class="h2">Know Your Customer (KYC) framework</div>
+  <div class="section-grid" style="grid-template-columns:repeat(3,1fr)">
+    <div class="card" style="border-top:3px solid var(--lo6);text-align:center">
+      <div style="font-size:.65rem;font-weight:600;color:var(--lo6)">CDD</div>
+      <div style="font-size:.72rem;margin-top:.3rem">Customer Due Diligence</div>
+      <div style="font-size:.68rem;color:#555;margin-top:.25rem">Identity & address verification</div>
+    </div>
+    <div class="card" style="border-top:3px solid var(--lo6);text-align:center">
+      <div style="font-size:.65rem;font-weight:600;color:var(--lo6)">KYC</div>
+      <div style="font-size:.72rem;margin-top:.3rem">Know Your Customer</div>
+      <div style="font-size:.68rem;color:#555;margin-top:.25rem">Ongoing verification during and after onboarding</div>
+    </div>
+    <div class="card" style="border-top:3px solid var(--lo6);text-align:center">
+      <div style="font-size:.65rem;font-weight:600;color:var(--lo6)">KYB</div>
+      <div style="font-size:.72rem;margin-top:.3rem">Know Your Business</div>
+      <div style="font-size:.68rem;color:#555;margin-top:.25rem">Business type, structure, source of funds, trading patterns</div>
+    </div>
+  </div>
+  <div class="callout callout-danger">Failure to comply with KYC/KYB requirements = criminal liability under the Proceeds of Crime Act 2002 and Money Laundering Regulations. The Bribery Act 2010 also applies to international transactions in higher-risk jurisdictions.</div>
+
+  <div class="h2">Consumer protection — TCF & Consumer Duty</div>
+  <div class="section-grid">
+    <div class="card">
+      <div class="card-title" style="color:var(--lo6)">FCA's 6 TCF outcomes</div>
+      <div class="point"><span>Fair treatment embedded in corporate culture</span></div>
+      <div class="point"><span>Products designed to meet identified customer needs</span></div>
+      <div class="point"><span>Clear information before, during, after sale</span></div>
+      <div class="point"><span>Advice suitable for customer circumstances</span></div>
+      <div class="point"><span>Products perform as customers were led to expect</span></div>
+      <div class="point"><span>No unreasonable post-sale barriers to switching</span></div>
+    </div>
+    <div class="card">
+      <div class="card-title" style="color:var(--lo6)">Consumer Duty (2023)</div>
+      <div class="point"><span>Act in good faith towards customers</span></div>
+      <div class="point"><span>Avoid causing foreseeable harm</span></div>
+      <div class="point"><span>Enable customers to achieve their financial objectives</span></div>
+      <div class="point"><span>Applies across products, services, and distribution</span></div>
+      <div class="highlight">Case study: IRHP scandal — banks sold interest rate hedging products to commercial customers without explaining downside risks. FCA-mandated redress scheme followed. Cost of ethical failure = commercial and reputational.</div>
+    </div>
+  </div>
+
+  <div class="h2">Data protection — UK GDPR</div>
+  <div class="point"><span>Cannot collect personal data without prior consent</span></div>
+  <div class="point"><span>Must disclose: why data is collected, how used, with whom shared</span></div>
+  <div class="point"><span><strong>Right to be forgotten</strong> — individuals can request deletion at any time</span></div>
+  <div class="point"><span>Organisations &gt;250 employees must appoint a Data Protection Officer (DPO)</span></div>
+  <div class="point"><span>Relevant to: director/guarantor personal data in commercial lending files</span></div>
+
+  <div class="h2">Culture, conduct & governance</div>
+  <div class="section-grid">
+    <div class="card">
+      <div class="card-title" style="color:var(--lo6)">Risk culture</div>
+      <div class="point"><span>Concerns people's behaviour in relation to risk management</span></div>
+      <div class="point"><span>Senior executives set tone and direction — CEO role is critical</span></div>
+      <div class="point"><span>Remuneration structures must align with long-term customer outcomes</span></div>
+      <div class="point"><span>SMCR — Senior Managers & Certification Regime creates individual accountability</span></div>
+    </div>
+    <div class="card">
+      <div class="card-title" style="color:var(--lo6)">Corporate governance — why banking is complex</div>
+      <div class="point"><span>Banks are highly leveraged (less capital than other industries)</span></div>
+      <div class="point"><span>Opaque business models — hard to value non-performing loans, derivatives</span></div>
+      <div class="point"><span>Safety-net subsidies (TBTF, deposit insurance) can incentivise excessive risk</span></div>
+      <div class="point"><span>Walker Review (2009): board composition, risk governance, remuneration oversight</span></div>
+    </div>
+  </div>
+  <div class="callout callout-warn"><strong>González-Páramo (2010):</strong> Departures from basic, proven credit risk management principles — not technical innovation — were the primary driver of the 2008 financial crisis. Banks must not lose sight of core underwriting disciplines despite competitive pressure.</div>
+
+  <div class="h2">Ethical factors — beyond regulation</div>
+  <div class="point"><span>Chartered Banker Code: integrity, due skill & care, put public interest first</span></div>
+  <div class="point"><span>Ethical obligation = recommend only what is genuinely in customer's long-term interest</span></div>
+  <div class="point"><span>A technically compliant action can still be ethically wrong</span></div>
+  <div class="point"><span>Consumer Vulnerability (FCA, 2015): be alert to customers under acute stress — may affect quality of financial decision-making</span></div>
+  <div class="callout callout-success">The principle that <strong>good banking and good customer outcomes are mutually reinforcing</strong> — not in tension — is the guiding value of sustainable commercial banking.</div>
+  <div class="key-ref">Key reading: Cudby (2019) pp.23-24 · Chartered Banker Institute (2025) Unit 6 · FCA Consumer Duty PS22/9 · González-Páramo (2010)</div>
+</div>
+
+</div>
+
+<script>
+function show(id, btn) {
+  document.querySelectorAll('.lo-section').forEach(s => s.classList.remove('visible'));
+  document.querySelectorAll('.lo-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById(id).classList.add('visible');
+  btn.classList.add('active');
+  document.querySelector('.container').scrollIntoView({behavior:'smooth',block:'start'});
+}
+</script>
